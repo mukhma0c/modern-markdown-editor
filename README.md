@@ -179,3 +179,5 @@ Give a ⭐️ if this project helped you!
 ---
 
 **Built with ❤️ using vanilla JavaScript**
+
+**Vibecoded with Claude sonnet 4 using roocode**
