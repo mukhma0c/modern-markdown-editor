@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Markdown Editor</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/syntax-highlighting.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+    /* Override Prism's text-shadow for all themes */
+    code[class*="language-"],
+    pre[class*="language-"] {
+    text-shadow: none !important;
+    }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with branding and controls -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">
+                    <i class="fas fa-edit"></i>
+                    Markdown Editor
+                </h1>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" title="Toggle Dark/Light Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="fullscreen-toggle" title="Toggle Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="bold" title="Bold (Ctrl+B)">
+                    <i class="fas fa-bold"></i>
+                </button>
+                <button class="toolbar-btn" data-action="italic" title="Italic (Ctrl+I)">
+                    <i class="fas fa-italic"></i>
+                </button>
+                <button class="toolbar-btn" data-action="strikethrough" title="Strikethrough">
+                    <i class="fas fa-strikethrough"></i>
+                </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="heading1" title="Heading 1">
+                    <i class="fas fa-heading"></i>
+                    <span class="heading-level">1</span>
+                </button>
+                <button class="toolbar-btn" data-action="heading2" title="Heading 2">
+                    <i class="fas fa-heading"></i>
+                    <span class="heading-level">2</span>
+                </button>
+                <button class="toolbar-btn" data-action="heading3" title="Heading 3">
+                    <i class="fas fa-heading"></i>
+                    <span class="heading-level">3</span>
+                </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="unordered-list" title="Bullet List">
+                    <i class="fas fa-list-ul"></i>
+                </button>
+                <button class="toolbar-btn" data-action="ordered-list" title="Numbered List">
+                    <i class="fas fa-list-ol"></i>
+                </button>
+                <button class="toolbar-btn" data-action="quote" title="Quote">
+                    <i class="fas fa-quote-left"></i>
+                </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="link" title="Insert Link">
+                    <i class="fas fa-link"></i>
+                </button>
+                <button class="toolbar-btn" data-action="image" title="Insert Image">
+                    <i class="fas fa-image"></i>
+                </button>
+                <button class="toolbar-btn" data-action="code" title="Inline Code">
+                    <i class="fas fa-code"></i>
+                </button>
+                <button class="toolbar-btn" data-action="code-block" title="Code Block">
+                    <i class="fas fa-file-code"></i>
+                </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="table" title="Insert Table">
+                    <i class="fas fa-table"></i>
+                </button>
+                <button class="toolbar-btn" data-action="horizontal-rule" title="Horizontal Rule">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="undo" title="Undo (Ctrl+Z)">
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button class="toolbar-btn" data-action="redo" title="Redo (Ctrl+Y)">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <div class="toolbar-spacer"></div>
+
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-action="export-html" title="Export as HTML">
+                    <i class="fab fa-html5"></i>
+                </button>
+                <button class="toolbar-btn" data-action="export-pdf" title="Export as PDF">
+                    <i class="fas fa-file-pdf"></i>
+                </button>
+                <button class="toolbar-btn" data-action="export-markdown" title="Download Markdown">
+                    <i class="fab fa-markdown"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main editor container -->
+        <div class="editor-container">
+            <!-- Left panel - Editor -->
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <span class="panel-title">
+                        <i class="fas fa-edit"></i>
+                        Editor
+                    </span>
+                    <div class="editor-stats">
+                        <span class="word-count">0 words</span>
+                        <span class="char-count">0 characters</span>
+                    </div>
+                </div>
+                <textarea 
+                    id="markdown-editor" 
+                    class="markdown-input" 
+                    placeholder="Start typing your markdown here...
+
+# Welcome to Markdown Editor
+
+This is a **modern** WYSIWYG markdown editor with *real-time* preview.
+
+## Features
+- Live preview
+- Syntax highlighting  
+- Export options
+- And much more!
+
+```javascript
+// Code blocks with syntax highlighting
+console.log('Hello, World!');
+```
+
+> Blockquotes for important information
+
+| Table | Support |
+|-------|---------|
+| Yes   | ✓       |
+"
+                    spellcheck="true"
+                    autocomplete="off"></textarea>
+                
+                <!-- Drag and drop overlay -->
+                <div class="drop-overlay" id="drop-overlay">
+                    <div class="drop-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drop images here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resizer -->
+            <div class="resizer" id="resizer"></div>
+
+            <!-- Right panel - Preview -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <span class="panel-title">
+                        <i class="fas fa-eye"></i>
+                        Preview
+                    </span>
+                    <div class="preview-controls">
+                        <button class="preview-sync-btn" title="Sync scrolling">
+                            <i class="fas fa-sync"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="markdown-preview" class="markdown-preview"></div>
+            </div>
+        </div>
+
+        <!-- Status bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="cursor-position">Line 1, Column 1</span>
+                <span class="file-status">Unsaved changes</span>
+            </div>
+            <div class="status-right">
+                <span class="last-saved">Never saved</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Link Modal -->
+    <div class="modal" id="link-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Link</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="link-text">Link Text:</label>
+                    <input type="text" id="link-text" placeholder="Enter link text">
+                </div>
+                <div class="form-group">
+                    <label for="link-url">URL:</label>
+                    <input type="url" id="link-url" placeholder="https://example.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="link-cancel">Cancel</button>
+                <button class="btn btn-primary" id="link-insert">Insert Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal" id="image-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Image</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="image-upload-tabs">
+                    <button class="tab-btn active" data-tab="url">URL</button>
+                    <button class="tab-btn" data-tab="upload">Upload</button>
+                </div>
+                
+                <div class="tab-content active" id="url-tab">
+                    <div class="form-group">
+                        <label for="image-url">Image URL:</label>
+                        <input type="url" id="image-url" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="image-alt">Alt Text:</label>
+                        <input type="text" id="image-alt" placeholder="Image description">
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="upload-tab">
+                    <div class="file-upload-area">
+                        <input type="file" id="image-file" accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag & drop</p>
+                            <small>Supports: JPG, PNG, GIF, WebP</small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="image-alt-upload">Alt Text:</label>
+                        <input type="text" id="image-alt-upload" placeholder="Image description">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="image-cancel">Cancel</button>
+                <button class="btn btn-primary" id="image-insert">Insert Image</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Modal -->
+    <div class="modal" id="table-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Table</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="table-rows">Rows:</label>
+                        <input type="number" id="table-rows" value="3" min="1" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="table-cols">Columns:</label>
+                        <input type="number" id="table-cols" value="3" min="1" max="10">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="table-header" checked>
+                        Include header row
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="table-cancel">Cancel</button>
+                <button class="btn btn-primary" id="table-insert">Insert Table</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="js/markdown-parser.js"></script>
+    <script src="js/toolbar-controller.js"></script>
+    <script src="js/editor-controller.js"></script>
+    <script src="js/preview-controller.js"></script>
+    <script src="js/file-manager.js"></script>
+    <script src="js/image-handler.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

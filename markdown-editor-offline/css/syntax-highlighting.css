@@ -1,0 +1,477 @@
+/* Syntax highlighting for code blocks in markdown preview */
+
+/* Base code styling */
+.markdown-preview pre {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  margin: var(--spacing-md) 0;
+  position: relative;
+}
+
+.markdown-preview pre code {
+  background: none;
+  padding: 0;
+  border: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.markdown-preview code {
+  background-color: var(--bg-tertiary);
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  color: var(--accent-danger);
+  border: 1px solid var(--border-light);
+}
+
+/* Language label for code blocks */
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  margin: -1px -1px 0 -1px;
+}
+
+.code-language {
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.code-copy-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 0.125rem 0.25rem;
+  font-size: 0.625rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.code-copy-btn:hover {
+  background-color: var(--bg-primary);
+  color: var(--accent-primary);
+}
+
+/* PrismJS theme customization for light theme */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6c7680;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #5c6370;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #e06c75;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #98c379;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #56b6c2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #c678dd;
+}
+
+.token.function,
+.token.class-name {
+  color: #e5c07b;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #d19a66;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Language-specific highlighting */
+
+/* JavaScript */
+.language-javascript .token.keyword {
+  color: #c678dd;
+}
+
+.language-javascript .token.function {
+  color: #61afef;
+}
+
+.language-javascript .token.operator {
+  color: #56b6c2;
+}
+
+/* Python */
+.language-python .token.keyword {
+  color: #c678dd;
+}
+
+.language-python .token.builtin {
+  color: #e06c75;
+}
+
+.language-python .token.decorator {
+  color: #d19a66;
+}
+
+/* HTML */
+.language-html .token.tag {
+  color: #e06c75;
+}
+
+.language-html .token.attr-name {
+  color: #d19a66;
+}
+
+.language-html .token.attr-value {
+  color: #98c379;
+}
+
+/* CSS */
+.language-css .token.selector {
+  color: #e06c75;
+}
+
+.language-css .token.property {
+  color: #61afef;
+}
+
+.language-css .token.important {
+  color: #e06c75;
+  font-weight: bold;
+}
+
+/* JSON */
+.language-json .token.property {
+  color: #61afef;
+}
+
+.language-json .token.string {
+  color: #98c379;
+}
+
+.language-json .token.number,
+.language-json .token.boolean {
+  color: #d19a66;
+}
+
+/* Markdown */
+.language-markdown .token.title {
+  color: #e06c75;
+  font-weight: bold;
+}
+
+.language-markdown .token.bold {
+  color: #e5c07b;
+  font-weight: bold;
+}
+
+.language-markdown .token.italic {
+  color: #c678dd;
+  font-style: italic;
+}
+
+.language-markdown .token.code {
+  color: #98c379;
+}
+
+/* SQL */
+.language-sql .token.keyword {
+  color: #c678dd;
+  text-transform: uppercase;
+}
+
+.language-sql .token.function {
+  color: #61afef;
+}
+
+.language-sql .token.operator {
+  color: #56b6c2;
+}
+
+/* Bash/Shell */
+.language-bash .token.function,
+.language-shell .token.function {
+  color: #61afef;
+}
+
+.language-bash .token.parameter,
+.language-shell .token.parameter {
+  color: #d19a66;
+}
+
+/* Line highlighting */
+.line-highlight {
+  background: rgba(13, 110, 253, 0.1);
+  margin: 0 -1rem;
+  padding: 0 1rem;
+  border-left: 3px solid var(--accent-primary);
+}
+
+/* Line numbers */
+.line-numbers .line-numbers-rows {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  font-size: 100%;
+  left: -3.8em;
+  width: 3em;
+  letter-spacing: -1px;
+  border-right: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+
+.line-numbers-rows > span:before {
+  content: counter(linenumber);
+  color: var(--text-muted);
+  display: block;
+  padding-right: 0.8em;
+  text-align: right;
+}
+
+.line-numbers .line-numbers-rows {
+  padding: var(--spacing-md) 0;
+}
+
+.line-numbers pre {
+  padding-left: 3.8em;
+}
+
+/* Code block enhancements */
+.code-block {
+  position: relative;
+  margin: var(--spacing-md) 0;
+}
+
+.code-block:hover .code-copy-btn {
+  opacity: 1;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: 1;
+}
+
+/* Diff highlighting */
+.token.inserted {
+  background-color: rgba(152, 195, 121, 0.2);
+  color: #98c379;
+}
+
+.token.deleted {
+  background-color: rgba(224, 108, 117, 0.2);
+  color: #e06c75;
+}
+
+/* Error highlighting */
+.token.error {
+  background-color: rgba(224, 108, 117, 0.2);
+  color: #e06c75;
+}
+
+/* Warning highlighting */
+.token.warning {
+  background-color: rgba(209, 154, 102, 0.2);
+  color: #d19a66;
+}
+
+/* Custom language badges */
+.language-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0 var(--border-radius) 0 var(--border-radius);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive code blocks */
+@media (max-width: 768px) {
+  .markdown-preview pre {
+    margin-left: -var(--spacing-md);
+    margin-right: -var(--spacing-md);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .line-numbers pre {
+    padding-left: 2em;
+  }
+  
+  .line-numbers .line-numbers-rows {
+    left: -2.5em;
+    width: 2em;
+  }
+}
+
+/* Dark theme adjustments (already defined in themes.css, but here for completeness) */
+[data-theme="dark"] .markdown-preview pre {
+  background-color: #2d2d2d;
+  border-color: #404040;
+}
+
+[data-theme="dark"] .markdown-preview code {
+  background-color: #404040;
+  border-color: #555555;
+  color: #ff6b6b;
+}
+
+/* High contrast adjustments */
+[data-theme="high-contrast"] .token.comment,
+[data-theme="high-contrast"] .token.prolog,
+[data-theme="high-contrast"] .token.doctype,
+[data-theme="high-contrast"] .token.cdata {
+  color: #999999;
+}
+
+[data-theme="high-contrast"] .token.property,
+[data-theme="high-contrast"] .token.tag,
+[data-theme="high-contrast"] .token.boolean,
+[data-theme="high-contrast"] .token.number,
+[data-theme="high-contrast"] .token.constant,
+[data-theme="high-contrast"] .token.symbol {
+  color: #00ffff;
+}
+
+[data-theme="high-contrast"] .token.selector,
+[data-theme="high-contrast"] .token.attr-name,
+[data-theme="high-contrast"] .token.string,
+[data-theme="high-contrast"] .token.char,
+[data-theme="high-contrast"] .token.builtin {
+  color: #00ff00;
+}
+
+[data-theme="high-contrast"] .token.atrule,
+[data-theme="high-contrast"] .token.attr-value,
+[data-theme="high-contrast"] .token.keyword {
+  color: #ff00ff;
+}
+
+[data-theme="high-contrast"] .token.function,
+[data-theme="high-contrast"] .token.class-name {
+  color: #ffff00;
+}
+
+/* Print styles */
+@media print {
+  .markdown-preview pre {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    page-break-inside: avoid;
+  }
+  
+  .code-copy-btn,
+  .language-badge {
+    display: none;
+  }
+  
+  .line-numbers .line-numbers-rows {
+    color: #666;
+  }
+}
+
+/* Accessibility improvements */
+.markdown-preview pre:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.code-copy-btn:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+/* Animation for copy success feedback */
+.code-copy-btn.copied {
+  background-color: var(--accent-success);
+  color: var(--text-inverse);
+  border-color: var(--accent-success);
+}
+
+.code-copy-btn.copied::after {
+  content: "Copied!";
+  position: absolute;
+  top: -2rem;
+  right: 0;
+  background-color: var(--accent-success);
+  color: var(--text-inverse);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  animation: fadeInOut 2s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  20%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
